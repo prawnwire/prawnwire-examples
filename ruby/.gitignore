@@ -1,0 +1,8 @@
+.env
+vendor/
+Gemfile.lock
+Gemfile.test
+Gemfile.test.lock
+*.gem
+log/
+tmp/

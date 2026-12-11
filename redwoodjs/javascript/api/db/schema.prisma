@@ -1,0 +1,15 @@
+// Redwood generates its types from this file, so it has to exist, and Prisma will not generate a client
+// for a schema without a model. The examples store nothing: the model below is a placeholder.
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = "native"
+}
+
+model Placeholder {
+  id Int @id @default(autoincrement())
+}

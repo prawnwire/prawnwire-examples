@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <AssemblyName>E2E</AssemblyName>
+  </PropertyGroup>
+</Project>

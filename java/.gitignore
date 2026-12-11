@@ -1,0 +1,6 @@
+.env
+target/
+.m2/
+*.class
+.idea/
+*.iml

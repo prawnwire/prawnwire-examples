@@ -1,0 +1,23 @@
+{
+    "name": "prawnwire/examples-php-symfony",
+    "description": "A Symfony app that sends mail and receives Prawnwire webhooks.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.2",
+        "prawnwire/prawnwire-php": "^0.1",
+        "symfony/framework-bundle": "^7.1",
+        "symfony/http-foundation": "^7.1",
+        "symfony/routing": "^7.1",
+        "vlucas/phpdotenv": "^5.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}

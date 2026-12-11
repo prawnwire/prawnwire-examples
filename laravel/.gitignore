@@ -1,0 +1,6 @@
+.env
+vendor/
+composer.lock
+composer.test.json
+composer.test.lock
+.composer-cache/

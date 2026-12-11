@@ -1,0 +1,49 @@
+---
+import { DOUBLE_OPTIN_SECRET } from 'astro:env/server';
+import Layout from '../../layouts/Layout.astro';
+import { getClient } from '../../lib/config';
+import { readToken } from '../../lib/token';
+
+// The emailed link opens this page (GET). It only shows a button: a mail scanner that prefetches
+// links would otherwise subscribe people who never clicked. Pressing the button posts the form back here.
+let token = Astro.url.searchParams.get('token') ?? '';
+let state: 'ask' | 'invalid' | 'subscribed' | 'failed' = 'ask';
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData().catch(() => null);
+  token = String(form?.get('token') ?? '');
+}
+
+const payload = readToken(token, DOUBLE_OPTIN_SECRET);
+if (!payload) {
+  state = 'invalid';
+} else if (Astro.request.method === 'POST') {
+  try {
+    await getClient().contacts.upsert({
+      email: payload.email,
+      name: payload.name,
+      // The consent statement records how this person agreed. It is kept with the contact.
+      consentStatement: `Confirmed by email link on ${new Date().toISOString()}`,
+      tags: ['double-opt-in'],
+    });
+    state = 'subscribed';
+  } catch {
+    console.error('subscribe failed');
+    state = 'failed';
+  }
+}
+Astro.response.status = state === 'invalid' ? 400 : state === 'failed' ? 502 : 200;
+---
+
+<Layout title="Confirm your subscription">
+  <h1>Confirm your subscription</h1>
+  {state === 'subscribed' && <p>You are subscribed. Thank you.</p>}
+  {state === 'invalid' && <p>This link is not valid or has expired. Please subscribe again.</p>}
+  {state === 'failed' && <p role="alert">We could not subscribe you just now. Please try again.</p>}
+  {(state === 'ask' || state === 'failed') && (
+    <form method="POST">
+      <input type="hidden" name="token" value={token} />
+      <button type="submit">Confirm my subscription</button>
+    </form>
+  )}
+</Layout>

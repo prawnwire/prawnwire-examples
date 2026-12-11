@@ -1,0 +1,25 @@
+{
+  "name": "prawnwire-astro-examples-typescript",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "start": "node dist/server/entry.mjs",
+    "typecheck": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/node": "^11.2.0",
+    "astro": "^7.5.0",
+    "prawnwire": "^0.3.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.19.0",
+    "typescript": "^6.0.3"
+  }
+}
