@@ -96,6 +96,20 @@ func (m *mock) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 		reply(w, 200, out)
 
+	case route == "POST /v1/email/withTemplate":
+		msg, _ := c.Body.(map[string]any)
+		model, _ := msg["TemplateModel"].(map[string]any)
+		if _, ok := model["receipt_id"]; !ok {
+			reply(w, 422, map[string]any{"ErrorCode": 1120, "Message": "The template needs a value for receipt_id."})
+			return
+		}
+		reply(w, 200, accepted(str(msg, "To"), n))
+	case route == "POST /v1/templates":
+		reply(w, 200, map[string]any{"TemplateId": 7, "Name": "Receipt", "Active": true, "Alias": "receipt", "TemplateType": "Standard", "LayoutTemplate": nil})
+	case route == "POST /v1/events":
+		msg, _ := c.Body.(map[string]any)
+		reply(w, 201, map[string]any{"data": map[string]any{"id": "evt_1", "name": str(msg, "name"), "contact_id": "7c0c6f0e-4f0e-4c52-9a43-3f1d9a0f8a11", "created_contact": false, "occurred_at": "2026-12-10T10:00:00.000Z"}})
+
 	case route == "GET /v1/domains":
 		reply(w, 200, map[string]any{"data": []any{
 			map[string]any{"domain": "example.com", "status": "verified", "verified_at": "2026-11-02T10:15:00.000Z", "created_at": "2026-11-02T10:00:00.000Z"},

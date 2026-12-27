@@ -17,6 +17,20 @@
       "curl": "curl -X POST ORIGIN/api/send-batch -H 'content-type: application/json' -d '{\"recipients\":[\"a@example.com\",\"b@example.com\"]}'"
     },
     {
+      "title": "Send with a template",
+      "method": "POST",
+      "route": "/api/send-template",
+      "what": "Sends the receipt template with a name and a receipt number filled in.",
+      "curl": "curl -X POST ORIGIN/api/send-template -H 'content-type: application/json' -d '{\"to\":\"grace@example.com\",\"name\":\"Grace\",\"receiptId\":\"R-1042\"}'"
+    },
+    {
+      "title": "Events",
+      "method": "POST",
+      "route": "/api/events",
+      "what": "Records a plan_upgraded event for a contact.",
+      "curl": "curl -X POST ORIGIN/api/events -H 'content-type: application/json' -d '{\"email\":\"fan@example.org\",\"plan\":\"pro\"}'"
+    },
+    {
       "title": "Attachments",
       "method": "POST",
       "route": "/api/send-attachment",

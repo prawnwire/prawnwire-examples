@@ -41,6 +41,8 @@ Redwood reads `.env` in `rw dev` and `rw serve`, and the functions read settings
 | --- | --- | --- |
 | Basic send | `POST /api/send` | `api/src/functions/send.ts` |
 | Batch send | `POST /api/send-batch` | `api/src/functions/sendBatch.ts` |
+| Template send | `POST /api/send-template` | `api/src/functions/sendTemplate.ts` |
+| Record event | `POST /api/events` | `api/src/functions/events.ts` |
 | Attachments | `POST /api/send-attachment` | `api/src/functions/sendAttachment.ts` |
 | Inline (cid) attachments | `POST /api/send-cid` | `api/src/functions/sendCid.ts` |
 | Domains | `GET /api/domains` | `api/src/functions/domains.ts` |

@@ -87,6 +87,8 @@ func run() int {
 	h.domains()
 	h.preventThreading()
 	h.newsletterContacts()
+	h.withTemplate()
+	h.events()
 	h.doubleOptIn()
 	h.inbound()
 	h.app("chi_app")
@@ -184,6 +186,26 @@ func (h *harness) newsletterContacts() {
 		want{method: "POST", path: "/v1/contacts/tags/remove", check: func(b any) string { return problem(eq(b, "email", emailTo), eq(b, "tag", "vip")) }},
 		want{method: "GET", path: "/v1/contacts", query: "limit=10&tag=newsletter"},
 		want{method: "GET", path: "/v1/lists"},
+	)
+}
+
+// withTemplate: one message with a template, its alias and its values.
+func (h *harness) withTemplate() {
+	h.runOnce("with_template")
+	h.expect("with_template",
+		want{method: "POST", path: "/v1/email/withTemplate", check: func(b any) string {
+			return problem(eq(b, "TemplateAlias", "receipt"), eq(b, "Tag", "with-template"), eq(b, "From", emailFrom))
+		}},
+	)
+}
+
+// events: one event for a contact. The idempotency key travels as a header, not in the body.
+func (h *harness) events() {
+	h.runOnce("events")
+	h.expect("events",
+		want{method: "POST", path: "/v1/events", check: func(b any) string {
+			return problem(eq(b, "name", "plan_upgraded"), eq(b, "email", emailTo), absent(b, "idempotency_key"))
+		}},
 	)
 }
 
@@ -521,6 +543,13 @@ func array(b any, key string) []any {
 func eq(b any, key string, want any) string {
 	if got := field(b, key); got != want {
 		return fmt.Sprintf("%s: want %v, got %v", key, want, got)
+	}
+	return ""
+}
+
+func absent(b any, key string) string {
+	if got := field(b, key); got != nil {
+		return key + " should not be in the body"
 	}
 	return ""
 }

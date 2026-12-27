@@ -1,4 +1,4 @@
-prawnwire>=0.1.0,<0.2
+prawnwire>=0.2.0,<0.3
 python-dotenv>=1.0
 flask>=3.0
 fastapi>=0.115

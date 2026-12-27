@@ -16,7 +16,7 @@
     "start": "node build"
   },
   "dependencies": {
-    "prawnwire": "^0.3.0"
+    "prawnwire": "^0.4.0"
   },
   "devDependencies": {
     "@sveltejs/adapter-node": "^6.0.7",

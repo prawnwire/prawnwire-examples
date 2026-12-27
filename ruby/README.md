@@ -41,6 +41,8 @@ Run each one from this folder, for example `bundle exec ruby examples/basic_send
 | `double_optin.rb` | Your app sends its own confirmation link with a signed, expiring token; on confirmation it adds the contact with a consent statement |
 | `inbound.rb` | An agent mailbox: receive the `agent.message.received` webhook, verify the signature on the raw body, read the message by id, reply in the thread |
 | `newsletter_contacts.rb` | Add a contact with a consent statement, look it up, tag it (needs Newsletters turned on) |
+| `with_template.rb` | Send a message with a template and its values (`--create` makes the `receipt` template first) |
+| `events.rb` | Record an event for a contact, with an idempotency key (needs Newsletters turned on) |
 
 `double_optin.rb` takes a command: `bundle exec ruby examples/double_optin.rb subscribe grace@example.org`, then
 `... confirm <token>` with the token from the link in the email. Tokens are signed with `DOUBLE_OPTIN_SECRET` and

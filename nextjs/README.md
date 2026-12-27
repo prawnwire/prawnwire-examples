@@ -12,7 +12,7 @@ the server. Rendering is local, so Prawnwire only receives the finished message.
   turned on for the organization), the inbound webhook needs `agent_mailboxes`.
 - A verified sending domain. Use an address on it as `EMAIL_FROM`.
 
-The Prawnwire SDK is `prawnwire` on npm (`^0.3.0`).
+The Prawnwire SDK is `prawnwire` on npm (`^0.4.0`).
 
 ## Setup
 
@@ -36,6 +36,8 @@ All routes live in `src/app/api`.
 | `GET /api/health` | Health check |
 | `POST /api/send` | `{ "to", "subject", "message" }`: one message |
 | `POST /api/send-batch` | `{ "recipients": [...] }`: one result per recipient, `sent` or `refused` |
+| `POST /api/send-template` | `{ "to", "name", "receiptId" }`: sends the `receipt` template with `name` and `receipt_id` filled in |
+| `POST /api/events` | `{ "email", "plan" }`: records a `plan_upgraded` event for the contact |
 | `POST /api/send-attachment` | `{ "to" }`: a message with a CSV attached |
 | `POST /api/send-cid` | `{ "to" }`: a message with an inline image (`cid:logo`) |
 | `POST /api/send-unthreaded` | `{ "to", "subject", "message" }`: a message with its own `X-Entity-Ref-ID`, so Gmail does not group it |

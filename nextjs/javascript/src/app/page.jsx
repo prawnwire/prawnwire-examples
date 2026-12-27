@@ -1,6 +1,8 @@
 const routes = [
   ["POST /api/send", "one message"],
   ["POST /api/send-batch", "a batch, with a result for each message"],
+  ["POST /api/send-template", "a message with a template and its values"],
+  ["POST /api/events", "an event for a contact"],
   ["POST /api/send-attachment", "a message with a file attached"],
   ["POST /api/send-cid", "a message with an inline image"],
   ["POST /api/send-unthreaded", "a message Gmail will not group"],

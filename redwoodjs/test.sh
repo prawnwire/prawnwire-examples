@@ -24,7 +24,7 @@ TYPECHECK="npm run typecheck"
 TYPECHECK_JS=""
 BUILD="npm run build"
 export APP_START='npm run start --silent -- --webPort "$PORT" --apiPort "$API_PORT" --webHost 127.0.0.1 --apiHost 127.0.0.1'
-export ROUTE_MAP='{"send":"/.redwood/functions/send","sendBatch":"/.redwood/functions/sendBatch","sendAttachment":"/.redwood/functions/sendAttachment","sendCid":"/.redwood/functions/sendCid","sendUnthreaded":"/.redwood/functions/sendUnthreaded","domains":"/.redwood/functions/domains","subscribe":"/.redwood/functions/doubleOptinSubscribe","confirm":"/.redwood/functions/doubleOptinConfirm","contacts":"/.redwood/functions/contacts","webhook":"/.redwood/functions/webhook"}'
+export ROUTE_MAP='{"send":"/.redwood/functions/send","sendBatch":"/.redwood/functions/sendBatch","sendTemplate":"/.redwood/functions/sendTemplate","events":"/.redwood/functions/events","sendAttachment":"/.redwood/functions/sendAttachment","sendCid":"/.redwood/functions/sendCid","sendUnthreaded":"/.redwood/functions/sendUnthreaded","domains":"/.redwood/functions/domains","subscribe":"/.redwood/functions/doubleOptinSubscribe","confirm":"/.redwood/functions/doubleOptinConfirm","contacts":"/.redwood/functions/contacts","webhook":"/.redwood/functions/webhook"}'
 export INDEX_CHECK="links"
 # Fastify, inside Redwood, answers 400 to a body that is not JSON before any function runs.
 export FRAMEWORK_REJECTS_BAD_JSON=1

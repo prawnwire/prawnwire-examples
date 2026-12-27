@@ -37,6 +37,8 @@ Each example is short enough to read in one screen.
 | `double_optin_confirm` | Check the token and add the contact with a consent statement | `cargo run --example double_optin_confirm -- <token>` |
 | `inbound` | A server for the `agent.message.received` webhook: verify, read the message, reply in thread | `cargo run --example inbound` |
 | `newsletter_contacts` | Create a contact with a consent statement, then look it up by email | `cargo run --example newsletter_contacts -- [address]` |
+| `with_template` | Send a message with a template and its values (`--create` makes the `receipt` template first) | `cargo run --example with_template -- [--create]` |
+| `events` | Record an event for a contact, with an idempotency key | `cargo run --example events -- [address]` |
 
 The batch example ends its default recipient list with an address that is not valid, so you can see a refusal.
 The call itself succeeds: match each result on `BatchResult::Sent` or `BatchResult::Refused`.

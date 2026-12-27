@@ -88,6 +88,24 @@ export async function appChecks({ mock, base, prefix = "", confirmPost = "/doubl
     equal((await call("/send-batch", json({ recipients: [] }))).status, 400, "empty batch");
   });
 
+  await check("POST /send-template sends a message with a template and its values", async () => {
+    const { value, calls } = await during(() => call("/send-template", json({ to: "grace@example.org", name: "Grace", receiptId: "R-1042" })));
+    equal(value.status, 202, "status");
+    equal([calls[0].method, calls[0].path], ["POST", "/email/withTemplate"], "request");
+    equal([calls[0].json.TemplateAlias, calls[0].json.TemplateModel], ["receipt", { name: "Grace", receipt_id: "R-1042" }], "template");
+    const refused = await during(() => call("/send-template", json({ to: "nope", name: "Grace", receiptId: "R-1" })));
+    equal([refused.value.status, refused.calls.length], [400, 0], "a bad address is refused before the API");
+  });
+
+  await check("POST /events records an event for a contact", async () => {
+    const { value, calls } = await during(() => call("/events", json({ email: "fan@example.org", plan: "pro" })));
+    equal(value.status, 201, "status");
+    equal([calls[0].method, calls[0].path], ["POST", "/events"], "request");
+    equal([calls[0].json.name, calls[0].json.email, calls[0].json.properties], ["plan_upgraded", "fan@example.org", { plan: "pro" }], "event");
+    const refused = await during(() => call("/events", json({ email: "nope", plan: "pro" })));
+    equal([refused.value.status, refused.calls.length], [400, 0], "a bad address is refused before the API");
+  });
+
   await check("POST /send-attachment attaches a file", async () => {
     const { value, calls } = await during(() => call("/send-attachment", json({ to: "grace@example.org" })));
     equal(value.status, 202, "status");

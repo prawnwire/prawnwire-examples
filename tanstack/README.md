@@ -42,6 +42,8 @@ The server code reads settings from `process.env`. `vite dev` does not load `.en
 | --- | --- | --- |
 | Basic send | `POST /api/send` | `src/routes/api/send.ts` |
 | Batch send | `POST /api/send-batch` | `src/routes/api/send-batch.ts` |
+| Template send | `POST /api/send-template` | `src/routes/api/send-template.ts` |
+| Record event | `POST /api/events` | `src/routes/api/events.ts` |
 | Attachments | `POST /api/send-attachment` | `src/routes/api/send-attachment.ts` |
 | Inline (cid) attachments | `POST /api/send-cid` | `src/routes/api/send-cid.ts` |
 | Domains | `GET /api/domains` | `src/routes/api/domains.ts` |
