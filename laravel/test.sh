@@ -24,8 +24,8 @@ trap 'docker rm -f "$name" >/dev/null 2>&1' EXIT
 docker exec "$name" sh -ec "
   cp composer.json composer.test.json
   export COMPOSER=composer.test.json
-  composer config repositories.prawnwire-php '{\"type\":\"path\",\"url\":\"/sdks/prawnwire-php\",\"options\":{\"symlink\":true,\"versions\":{\"prawnwire/prawnwire-php\":\"0.1.0\"}}}' --no-interaction
-  composer config repositories.prawnwire-laravel '{\"type\":\"path\",\"url\":\"/sdks/prawnwire-laravel\",\"options\":{\"symlink\":true,\"versions\":{\"prawnwire/prawnwire-laravel\":\"0.1.0\"}}}' --no-interaction
+  composer config repositories.prawnwire-php '{\"type\":\"path\",\"url\":\"/sdks/prawnwire-php\",\"options\":{\"symlink\":true,\"versions\":{\"prawnwire/prawnwire-php\":\"0.2.0\"}}}' --no-interaction
+  composer config repositories.prawnwire-laravel '{\"type\":\"path\",\"url\":\"/sdks/prawnwire-laravel\",\"options\":{\"symlink\":true,\"versions\":{\"prawnwire/prawnwire-laravel\":\"0.2.0\"}}}' --no-interaction
   composer update --no-interaction --no-progress --quiet"
 
 python3 test/suite.py "$name"

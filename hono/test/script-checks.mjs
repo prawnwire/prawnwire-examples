@@ -137,6 +137,25 @@ export async function scriptChecks({ mock, cwd, runner, ext }) {
     assert(r.stdout.includes("Found 1 contact(s). Tags: customer"), r.stdout);
   });
 
+  await check("with-template sends one template message, and a model without a required value is refused", async () => {
+    const r = await example("with-template");
+    ok(r, "with-template");
+    equal(r.calls.length, 1, "API calls");
+    equal([r.calls[0].method, r.calls[0].path], ["POST", "/email/withTemplate"], "request");
+    equal([r.calls[0].json.TemplateAlias, r.calls[0].json.TemplateModel.receipt_id, r.calls[0].json.Tag], ["receipt", "R-1042", "with-template"], "template");
+    assert(r.stdout.includes("Queued message"), r.stdout);
+  });
+
+  await check("events records one event for a contact, with an idempotency key", async () => {
+    const r = await example("events", ["fan@example.org"]);
+    ok(r, "events");
+    equal(r.calls.length, 1, "API calls");
+    equal([r.calls[0].method, r.calls[0].path], ["POST", "/events"], "request");
+    equal([r.calls[0].json.name, r.calls[0].json.email, r.calls[0].json.properties.plan], ["plan_upgraded", "fan@example.org", "pro"], "event");
+    equal(r.calls[0].headers["idempotency-key"], "plan-upgraded-fan@example.org", "idempotency key");
+    assert(r.stdout.includes("Recorded plan_upgraded for contact"), r.stdout);
+  });
+
   const port = await freePort();
   const server = await start(runner, [script("inbound")], { env: { ...env, PORT: String(port) }, cwd, ready: /Listening on/ });
   try {

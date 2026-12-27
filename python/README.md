@@ -42,6 +42,8 @@ Run each one from this folder, for example `python examples/basic_send.py`.
 | `double_optin.py` | Your app sends its own confirmation link with a signed, expiring token; on confirmation it adds the contact with a consent statement |
 | `inbound.py` | An agent mailbox: receive the `agent.message.received` webhook, verify the signature on the raw body, read the message by id, reply in the thread |
 | `newsletter_contacts.py` | Add a contact with a consent statement, look it up, tag it (needs Newsletters turned on) |
+| `with_template.py` | Send a message with a template and its values (`--create` makes the `receipt` template first) |
+| `events.py` | Record an event for a contact, with an idempotency key (needs Newsletters turned on) |
 
 `double_optin.py` takes a command: `python examples/double_optin.py subscribe grace@example.org`, then
 `python examples/double_optin.py confirm <token>` with the token from the link in the email. Tokens are signed with

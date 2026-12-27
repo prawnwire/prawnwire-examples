@@ -44,6 +44,8 @@ Run each one from this folder, for example `php examples/basic_send.php`.
 | `double_optin.php` | Your app sends its own confirmation link with a signed, expiring token; on confirmation it adds the contact with a consent statement |
 | `inbound.php` | An agent mailbox: receive the `agent.message.received` webhook, verify the signature on the raw body, read the message by id, reply in the thread |
 | `newsletter_contacts.php` | Add a contact with a consent statement, look it up, tag it (needs Newsletters turned on) |
+| `with_template.php` | Send a message with a template and its values (`--create` makes the `receipt` template first) |
+| `events.php` | Record an event for a contact, with an idempotency key (needs Newsletters turned on) |
 
 `double_optin.php` takes a command: `php examples/double_optin.php subscribe grace@example.org`, then
 `php examples/double_optin.php confirm <token>` with the token from the link in the email. Tokens are signed with

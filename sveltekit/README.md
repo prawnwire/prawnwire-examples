@@ -42,6 +42,8 @@ Settings are declared in `src/env.ts` with SvelteKit's explicit environment vari
 | --- | --- | --- |
 | Basic send | `POST /api/send` | `src/routes/api/send/+server.ts` |
 | Batch send | `POST /api/send-batch` | `src/routes/api/send-batch/+server.ts` |
+| Template send | `POST /api/send-template` | `src/routes/api/send-template/+server.ts` |
+| Record event | `POST /api/events` | `src/routes/api/events/+server.ts` |
 | Attachments | `POST /api/send-attachment` | `src/routes/api/send-attachment/+server.ts` |
 | Inline (cid) attachments | `POST /api/send-cid` | `src/routes/api/send-cid/+server.ts` |
 | Domains | `GET /api/domains` | `src/routes/api/domains/+server.ts` |

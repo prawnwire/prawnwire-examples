@@ -32,6 +32,8 @@ Run one from this folder with `go run ./<folder>`.
 | `double_opt_in` | A server. `POST /subscribe` emails a confirmation link; the link carries an HMAC signed token that expires. `GET /confirm` checks it and adds the contact with a consent statement. |
 | `inbound` | A server for an agent mailbox. `POST /webhook` verifies `Prawnwire-Signature` on the raw body, handles `agent.message.received` by reading the message by id and replying in its thread. |
 | `newsletter_contacts` | Adds a contact with a consent statement, adds and removes a tag, lists contacts and lists. Needs Newsletters turned on. |
+| `with_template` | Sends a message with a template and its values. `--create` makes the `receipt` template first. |
+| `events` | Records an event for a contact, with an idempotency key. Needs Newsletters turned on. |
 | `chi_app` | A [chi](https://github.com/go-chi/chi) app: `POST /send` and `POST /webhook`. |
 | `gin_app` | A [gin](https://github.com/gin-gonic/gin) app: `POST /send` and `POST /webhook`. |
 

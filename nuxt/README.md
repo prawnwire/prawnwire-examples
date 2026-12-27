@@ -42,6 +42,8 @@ The server code reads settings from `process.env`, so the variable names are the
 | --- | --- | --- |
 | Basic send | `POST /api/send` | `server/api/send.post.ts` |
 | Batch send | `POST /api/send-batch` | `server/api/send-batch.post.ts` |
+| Template send | `POST /api/send-template` | `server/api/send-template.post.ts` |
+| Record event | `POST /api/events` | `server/api/events.post.ts` |
 | Attachments | `POST /api/send-attachment` | `server/api/send-attachment.post.ts` |
 | Inline (cid) attachments | `POST /api/send-cid` | `server/api/send-cid.post.ts` |
 | Domains | `GET /api/domains` | `server/api/domains.get.ts` |

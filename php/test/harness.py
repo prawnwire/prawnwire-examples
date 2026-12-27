@@ -162,6 +162,17 @@ def _accept_email(message: dict[str, Any]) -> tuple[int, dict[str, Any]]:
     }
 
 
+def _accept_template_email(message: dict[str, Any]) -> tuple[int, dict[str, Any]]:
+    model = message.get("TemplateModel")
+    if not message.get("TemplateAlias") and message.get("TemplateId") is None:
+        return _email_error(300, "Provide TemplateId or TemplateAlias.")
+    if not isinstance(model, dict):
+        return _email_error(300, "TemplateModel is required.")
+    if "receipt_id" not in model:
+        return _email_error(1120, "The template needs a value for receipt_id.")
+    return _accept_email({**message, "TextBody": "x"})
+
+
 def route(request: Recorded) -> tuple[int, dict[str, Any] | list[Any]]:
     method, path = request.method, request.path
     email_style = path.startswith(("/email", "/contacts"))
@@ -174,6 +185,21 @@ def route(request: Recorded) -> tuple[int, dict[str, Any] | list[Any]]:
     if (method, path) == ("POST", "/email/batch"):
         items = request.json if isinstance(request.json, list) else []
         return 200, [_accept_email(item)[1] for item in items]
+    if (method, path) == ("POST", "/email/withTemplate"):
+        return _accept_template_email(request.json or {})
+    if (method, path) == ("POST", "/events"):
+        body = request.json or {}
+        if not body.get("name") or not (body.get("email") or body.get("user_id")):
+            return _email_error(300, "name and an email or a user_id are required.")
+        return 201, {
+            "data": {
+                "id": "evt_1",
+                "name": body["name"],
+                "contact_id": "7c0c6f0e-4f0e-4c52-9a43-3f1d9a0f8a11",
+                "created_contact": False,
+                "occurred_at": "2026-12-10T10:00:00.000Z",
+            }
+        }
     if (method, path) == ("GET", "/domains"):
         return 200, {
             "data": [
@@ -641,3 +667,21 @@ def check_examples(suite: Suite, example: Any, assets: Path, language: str) -> N
         "newsletter_contacts",
     )
     suite.check("Created " + EMAIL_TO in out and "Found 1 contact" in out, "newsletter_contacts prints what it did", out)
+
+    mark = mock.mark()
+    out = example("with_template")
+    suite.requests(
+        mark,
+        [{"method": "POST", "path": "/email/withTemplate", "body": {"TemplateAlias": "receipt", "Tag": "with-template", "TemplateModel": {"name": "Grace", "receipt_id": "R-1042", "items": [{"title": "Seat", "price": "$5"}]}}}],
+        "with_template",
+    )
+    suite.check("Sent " in out, "with_template prints the message id", out)
+
+    mark = mock.mark()
+    out = example("events", EMAIL_TO)
+    suite.requests(
+        mark,
+        [{"method": "POST", "path": "/events", "body": {"name": "plan_upgraded", "email": EMAIL_TO, "properties": {"plan": "pro", "seat_count": 5}}}],
+        "events",
+    )
+    suite.check("Recorded plan_upgraded for contact" in out, "events prints what it recorded", out)

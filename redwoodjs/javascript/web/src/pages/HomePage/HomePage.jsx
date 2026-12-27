@@ -16,6 +16,20 @@ const examples = [
     "curl": "curl -X POST http://localhost:8910/.redwood/functions/sendBatch -H 'content-type: application/json' -d '{\"recipients\":[\"a@example.com\",\"b@example.com\"]}'"
   },
   {
+    "title": "Send with a template",
+    "method": "POST",
+    "route": "/.redwood/functions/sendTemplate",
+    "what": "Sends the receipt template with a name and a receipt number filled in.",
+    "curl": "curl -X POST http://localhost:8910/.redwood/functions/sendTemplate -H 'content-type: application/json' -d '{\"to\":\"grace@example.com\",\"name\":\"Grace\",\"receiptId\":\"R-1042\"}'"
+  },
+  {
+    "title": "Events",
+    "method": "POST",
+    "route": "/.redwood/functions/events",
+    "what": "Records a plan_upgraded event for a contact.",
+    "curl": "curl -X POST http://localhost:8910/.redwood/functions/events -H 'content-type: application/json' -d '{\"email\":\"fan@example.org\",\"plan\":\"pro\"}'"
+  },
+  {
     "title": "Attachments",
     "method": "POST",
     "route": "/.redwood/functions/sendAttachment",

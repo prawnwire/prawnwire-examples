@@ -4,6 +4,8 @@ export default [
   index('routes/home.jsx'),
   route('api/send', 'routes/api.send.js'),
   route('api/send-batch', 'routes/api.send-batch.js'),
+  route('api/send-template', 'routes/api.send-template.js'),
+  route('api/events', 'routes/api.events.js'),
   route('api/send-attachment', 'routes/api.send-attachment.js'),
   route('api/send-cid', 'routes/api.send-cid.js'),
   route('api/send-unthreaded', 'routes/api.send-unthreaded.js'),

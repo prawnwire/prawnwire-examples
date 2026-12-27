@@ -42,6 +42,8 @@ Settings are declared in `astro.config.mjs` with Astro's type-safe environment v
 | --- | --- | --- |
 | Basic send | `POST /api/send` | `src/pages/api/send.ts` |
 | Batch send | `POST /api/send-batch` | `src/pages/api/send-batch.ts` |
+| Template send | `POST /api/send-template` | `src/pages/api/send-template.ts` |
+| Record event | `POST /api/events` | `src/pages/api/events.ts` |
 | Attachments | `POST /api/send-attachment` | `src/pages/api/send-attachment.ts` |
 | Inline (cid) attachments | `POST /api/send-cid` | `src/pages/api/send-cid.ts` |
 | Domains | `GET /api/domains` | `src/pages/api/domains.ts` |

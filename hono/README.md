@@ -10,7 +10,7 @@ Examples for sending email with [Prawnwire](https://prawnwire.com) from Node.js 
   turned on for the organization), the inbound example needs `agent_mailboxes`.
 - A verified sending domain. Use an address on it as `EMAIL_FROM`.
 
-The Prawnwire SDK is `prawnwire` on npm (`^0.3.0`).
+The Prawnwire SDK is `prawnwire` on npm (`^0.4.0`).
 
 ## Setup
 
@@ -39,6 +39,8 @@ Each script is short enough to read in one screen. Run them from the `typescript
 | `double-optin-confirm` | Check the token and add the contact with a consent statement | `npx tsx examples/double-optin-confirm.ts <token>` |
 | `inbound` | A server for the `agent.message.received` webhook: verify, read the message, reply in thread | `npx tsx examples/inbound.ts` |
 | `newsletter-contacts` | Create a contact with a consent statement, then look it up by email | `npx tsx examples/newsletter-contacts.ts [address]` |
+| `with-template` | Send a message with a template and its values (`--create` makes the `receipt` template first) | `npx tsx examples/with-template.ts [--create]` |
+| `events` | Record an event for a contact, with an idempotency key | `npx tsx examples/events.ts [address]` |
 
 In the JavaScript folder use `node examples/<name>.js`.
 

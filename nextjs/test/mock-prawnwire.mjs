@@ -105,6 +105,19 @@ export async function startMock({ apiKey = MOCK_API_KEY, host = "127.0.0.1", por
   const emailError = (status, code, message) => [status, { ErrorCode: code, Message: message }];
   const agentError = (status, code, message) => [status, { error: { code, message } }];
 
+  /** One message of POST /email/withTemplate, or one entry of its batch. Returns [httpStatus, body]. */
+  function acceptTemplateEmail(message) {
+    if (typeof message !== "object" || message === null) return [422, { ErrorCode: 300, Message: "Invalid message." }];
+    const to = addressesOf(message.To);
+    if (!message.From || to.length === 0) return [422, { ErrorCode: 300, Message: "Zero recipients specified." }];
+    if (message.TemplateId === undefined && !message.TemplateAlias) return [422, { ErrorCode: 300, Message: "Provide TemplateId or TemplateAlias." }];
+    const model = message.TemplateModel;
+    if (typeof model !== "object" || model === null) return [422, { ErrorCode: 300, Message: "TemplateModel is required." }];
+    if (!("receipt_id" in model)) return [422, { ErrorCode: 1120, Message: "The template needs a value for receipt_id." }];
+    const n = ++counter;
+    return [200, { To: message.To, SubmittedAt: new Date().toISOString(), MessageID: `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`, ErrorCode: 0, Message: "OK" }];
+  }
+
   function route(method, segments, query, json) {
     const [head, second, third, fourth] = segments;
     if (method === "POST" && head === "email" && !second) return acceptEmail(json);
@@ -112,6 +125,15 @@ export async function startMock({ apiKey = MOCK_API_KEY, host = "127.0.0.1", por
       if (!Array.isArray(json)) return emailError(422, 300, "The body must be a list of messages.");
       if (json.length > 500) return [413, { code: "PAYLOAD_TOO_LARGE", message: "Too many messages." }];
       return [200, json.map((item) => acceptEmail(item)[1])];
+    }
+    if (method === "POST" && head === "email" && second === "withTemplate") return acceptTemplateEmail(json);
+    if (method === "POST" && head === "email" && second === "batchWithTemplates") {
+      if (!Array.isArray(json?.Messages)) return [422, { ErrorCode: 300, Message: "The body must hold Messages." }];
+      return [200, json.Messages.map((item) => acceptTemplateEmail(item)[1])];
+    }
+    if (method === "POST" && head === "events" && !second) {
+      if (!json?.name || (!json.email && !json.user_id)) return [422, { ErrorCode: 300, Message: "name and an email or a user_id are required." }];
+      return [201, { data: { id: `evt_${++counter}`, name: json.name, contact_id: crypto.randomUUID(), created_contact: false, occurred_at: new Date().toISOString() } }];
     }
     if (method === "GET" && head === "domains") return [200, { data: domains }];
 

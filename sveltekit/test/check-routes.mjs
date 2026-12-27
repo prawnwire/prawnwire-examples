@@ -20,6 +20,8 @@ const startCommand = process.env.APP_START ?? "npm run start --silent";
 const routes = {
   send: "/api/send",
   sendBatch: "/api/send-batch",
+  sendTemplate: "/api/send-template",
+  events: "/api/events",
   sendAttachment: "/api/send-attachment",
   sendCid: "/api/send-cid",
   sendUnthreaded: "/api/send-unthreaded",
@@ -219,6 +221,32 @@ async function run() {
       ["a@example.com", "refused@example.com", "b@example.com"],
     );
     assert.ok(request.json.every((m) => m.From === FROM));
+  });
+
+  await step("template send: sends one message with a template and its values", async () => {
+    const mark = mock.requests.length;
+    const response = await call("POST", routes.sendTemplate, { json: { to: "a@example.com", name: "Grace", receiptId: "R-1042" } });
+    assert.equal(response.status, 202, response.text);
+    assert.equal(typeof response.json().id, "string");
+    const [request] = expectUpstream(mark, ["POST /email/withTemplate"]);
+    assert.deepEqual([request.json.TemplateAlias, request.json.TemplateModel], ["receipt", { name: "Grace", receipt_id: "R-1042" }]);
+    assert.equal(request.json.From, FROM);
+    const refused = mock.requests.length;
+    const bad = await call("POST", routes.sendTemplate, { json: { to: "nope", name: "Grace", receiptId: "R-1" } });
+    assert.equal(bad.status, 400, bad.text);
+    noUpstream(refused);
+  });
+
+  await step("record event: records one event for a contact", async () => {
+    const mark = mock.requests.length;
+    const response = await call("POST", routes.events, { json: { email: "fan@example.org", plan: "pro" } });
+    assert.equal(response.status, 201, response.text);
+    assert.equal(typeof response.json().id, "string");
+    const [request] = expectUpstream(mark, ["POST /events"]);
+    assert.deepEqual([request.json.name, request.json.email, request.json.properties], ["plan_upgraded", "fan@example.org", { plan: "pro" }]);
+    const refused = mock.requests.length;
+    assert.equal((await call("POST", routes.events, { json: { email: "nope", plan: "pro" } })).status, 400);
+    noUpstream(refused);
   });
 
   await step("batch send: refuses bad input before calling the API", async () => {

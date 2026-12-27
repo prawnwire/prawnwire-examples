@@ -21,7 +21,7 @@ trap 'docker rm -f "$name" >/dev/null 2>&1' EXIT
 
 # The manifests ask for the published package. The test swaps in the local checkout through a generated
 # composer.test.json, so composer.json stays as shipped.
-repository='{"type":"path","url":"/sdks/prawnwire-php","options":{"symlink":true,"versions":{"prawnwire/prawnwire-php":"0.1.0"}}}'
+repository='{"type":"path","url":"/sdks/prawnwire-php","options":{"symlink":true,"versions":{"prawnwire/prawnwire-php":"0.2.0"}}}'
 for dir in . symfony_app; do
   docker exec -w "/work/$dir" "$name" sh -ec "
     cp composer.json composer.test.json

@@ -15,7 +15,7 @@
   "dependencies": {
     "@astrojs/node": "^11.2.0",
     "astro": "^7.5.0",
-    "prawnwire": "^0.3.0"
+    "prawnwire": "^0.4.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

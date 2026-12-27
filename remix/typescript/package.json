@@ -15,7 +15,7 @@
     "@react-router/node": "^8.5.4",
     "@react-router/serve": "^8.5.4",
     "isbot": "^5.1.36",
-    "prawnwire": "^0.3.0",
+    "prawnwire": "^0.4.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router": "^8.5.4"

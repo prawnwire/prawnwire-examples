@@ -42,6 +42,8 @@ The server code reads settings from `process.env`. `react-router dev` loads `.en
 | --- | --- | --- |
 | Basic send | `POST /api/send` | `app/routes/api.send.ts` |
 | Batch send | `POST /api/send-batch` | `app/routes/api.send-batch.ts` |
+| Template send | `POST /api/send-template` | `app/routes/api.send-template.ts` |
+| Record event | `POST /api/events` | `app/routes/api.events.ts` |
 | Attachments | `POST /api/send-attachment` | `app/routes/api.send-attachment.ts` |
 | Inline (cid) attachments | `POST /api/send-cid` | `app/routes/api.send-cid.ts` |
 | Domains | `GET /api/domains` | `app/routes/api.domains.ts` |
